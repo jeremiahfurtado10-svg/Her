@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffc0cb, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.9);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  max-width: 350px;
+}
+
+#text {
+  font-size: 20px;
+  color: #ff4d88;
+  min-height: 80px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d88;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1a66;
+}
+
+.lily {
+  position: absolute;
+  width: 120px;
+  opacity: 0.7;
+}
+
+.l1 { top: 0; left: 0; }
+.l2 { bottom: 0; right: 0; }
+
+.fade {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Lilies -->
+<img class="lily l1" src="https://i.imgur.com/9QJ5bXG.png">
+<img class="lily l2" src="https://i.imgur.com/9QJ5bXG.png">
+
+<div class="container">
+  <div id="text">Click me 💌</div>
+  <button onclick="next()">Next</button>
+</div>
+
+<script>
+let messages = [
+"Hey baba 💖",
+"Small note to the most beautiful girl I know",
+"To someone who makes billions of people go blur in front of my eyes",
+"And to someone whose voice I’d hear every day 💕",
+"You are really a gem",
+"And I love you always for being the best, kindest, cutest, comforting person",
+"Hehe I hope this makes you smile",
+"I know I made your morning…",
+"Just wanna make your day end well",
+"With of course me 😎 (The charmer)",
+"Hehe love you to the moon and the rest of the damn galaxies 😭",
+"Meow 🦋"
+];
+
+let i = 0;
+
+function typeEffect(text, element, speed = 40) {
+  element.innerHTML = "";
+  let index = 0;
+
+  function typing() {
+    if (index < text.length) {
+      element.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+function next() {
+  let textBox = document.getElementById("text");
+
+  if (i < messages.length) {
+    textBox.classList.remove("fade");
+    void textBox.offsetWidth;
+    textBox.classList.add("fade");
+
+    typeEffect(messages[i], textBox);
+    i++;
+  } else {
+    typeEffect("Okay now come hug me 😌💖", textBox);
+  }
+}
+</script>
+
+</body>
+</html>
